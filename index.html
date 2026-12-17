@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>入り込み記録</title>
+<meta name="description" content="入り込み授業支援の記録（週間表）をスマホで入力し、Word・PDFに出力、集計するアプリ。">
+<meta name="theme-color" content="#2f5597">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="入り込み記録">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a href="#/day" class="brand"><span class="mark"></span>入り込み記録</a>
+  <span id="offline" hidden>オフライン（つながったら自動で同期）</span>
+</header>
+<main id="main"><p class="loading">読み込み中…</p></main>
+<nav id="tabs">
+  <a href="#/day" data-t="day"><svg viewBox="0 0 24 24"><path d="M5 4h14v17H5z"/><path d="M9 3v3h6V3M8 11h8M8 15h5"/></svg>記録</a>
+  <a href="#/week" data-t="week"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg>週</a>
+  <a href="#/stats" data-t="stats"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>集計</a>
+  <a href="#/data" data-t="data"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>出力</a>
+  <a href="#/settings" data-t="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>設定</a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal" hidden></div>
+<div id="auth" hidden></div>
+<script src="config.js" defer></script>
+<script src="firebase.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

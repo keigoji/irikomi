@@ -1,0 +1,21 @@
+rules_version = '2';
+// 入り込み記録 セキュリティルール
+// 「OWNER_EMAIL」を自分のメールアドレス（小文字）に置き換えて、Firebase コンソールの Firestore「ルール」に貼り付けてください。
+// 自分のアカウント（メール確認済み）だけが、自分のデータを読み書きできます。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function me(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == 'OWNER_EMAIL';
+    }
+    match /users/{uid} {
+      allow read, write: if me(uid);
+      match /days/{day} {
+        allow read, write: if me(uid);
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
